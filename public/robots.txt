@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://evo-dev-solutions.netlify.app/systemlab/sitemap.xml
