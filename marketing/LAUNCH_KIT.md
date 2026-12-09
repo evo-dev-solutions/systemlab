@@ -1,6 +1,6 @@
 # SystemLab launch kit (drafts, not posted)
 
-Live: https://evo-dev-solutions.netlify.app/systemlab/ · Code: https://github.com/evo-dev-solutions/systemlab
+Live: https://evo-dev-solutions.github.io/systemlab/ · Code: https://github.com/evo-dev-solutions/systemlab
 
 ## One-liner
 
@@ -13,7 +13,7 @@ I built a system design playground that runs a real discrete-event simulation in
 Drag in a load balancer, a cache, read replicas or a queue, crank traffic to 2,400 req/s, kill a server and watch p95 react.
 
 6 guided scenarios, each with a goal to hit. Open source.
-https://evo-dev-solutions.netlify.app/systemlab/
+https://evo-dev-solutions.github.io/systemlab/
 
 ## LinkedIn
 

@@ -6,7 +6,7 @@
 
 A system design playground with a real discrete-event simulation running in your browser: load balancers, caches, read replicas, queues, rate limits, autoscaling and failures.
 
-[**▶ Open the live demo**](https://evo-dev-solutions.netlify.app/systemlab/) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+[**▶ Open the live demo**](https://evo-dev-solutions.github.io/systemlab/) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 [![CI](https://github.com/evo-dev-solutions/systemlab/actions/workflows/ci.yml/badge.svg)](https://github.com/evo-dev-solutions/systemlab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5ee7ff.svg)](LICENSE)
@@ -79,4 +79,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © Evo Dev Solutions. Part of the [Evo Dev Solutions](https://evo-dev-solutions.netlify.app/) open-source collection.
+[MIT](LICENSE) © Evo Dev Solutions. Part of the [Evo Dev Solutions](https://evo-dev-solutions.github.io/) open-source collection.

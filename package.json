@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/evo-dev-solutions/systemlab.git"
   },
-  "homepage": "https://evo-dev-solutions.netlify.app/systemlab/",
+  "homepage": "https://evo-dev-solutions.github.io/systemlab/",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
