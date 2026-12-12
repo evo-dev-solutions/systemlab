@@ -169,21 +169,46 @@ describe('SystemLab', () => {
     await page.close();
   });
 
-  test('English by default; the French switch translates, persists and is shareable', async () => {
+  test('English by default; the language menu translates, persists and is shareable', async () => {
     const { page, errors } = await openPage(browser, `${base}?s=single`);
-    assert.equal(await page.textContent('#btn-lang'), 'FR');
-    await page.click('#btn-lang');
+    assert.equal(await page.textContent('#lang-code'), 'EN');
+    assert.equal(await page.locator('#lang-select option').count(), 12);
+    await page.selectOption('#lang-select', 'fr');
     assert.equal(await page.getAttribute('html', 'lang'), 'fr');
     assert.equal(await page.textContent('#btn-scenarios'), 'Scénarios');
     assert.equal(await page.inputValue('#arch-name'), 'Un seul serveur');
     assert.match((await page.textContent('#palette')) ?? '', /Répartiteur de charge/);
     assert.equal(new URL(page.url()).searchParams.get('lang'), 'fr');
     await page.reload();
-    assert.equal(await page.textContent('#btn-lang'), 'EN');
-    await page.click('#btn-lang');
+    assert.equal(await page.textContent('#lang-code'), 'FR');
+    await page.selectOption('#lang-select', 'en');
     assert.equal(await page.textContent('#btn-scenarios'), 'Scenarios');
+    assert.equal(new URL(page.url()).searchParams.get('lang'), null);
     assert.deepEqual(errors, []);
     await page.close();
+  });
+
+  test('every language opens from ?lang=, Arabic right to left', async () => {
+    const want = {
+      es: 'Escenarios',
+      'es-419': 'Escenarios',
+      pt: 'Cenários',
+      it: 'Scenari',
+      de: 'Szenarien',
+      sv: 'Scenarier',
+      no: 'Scenarioer',
+      ar: 'السيناريوهات',
+      ja: 'シナリオ',
+      zh: '场景',
+    };
+    for (const [l, label] of Object.entries(want)) {
+      const { page, errors } = await openPage(browser, `${base}?s=single&lang=${l}`);
+      assert.equal(await page.getAttribute('html', 'lang'), l);
+      assert.equal(await page.getAttribute('html', 'dir'), l === 'ar' ? 'rtl' : 'ltr');
+      assert.equal((await page.textContent('#btn-scenarios'))?.trim(), label, l);
+      assert.deepEqual(errors, [], l);
+      await page.close();
+    }
   });
 
   test('first visit shows onboarding; keyboard shortcuts work', async () => {

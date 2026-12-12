@@ -1,5 +1,50 @@
-// English first, French on demand. HTML-marked strings come from this file only, never from user input.
-export type Lang = 'en' | 'fr';
+// English first, eleven more languages on demand. HTML-marked strings come from the dictionaries only, never from user input.
+import ar from './locales/ar';
+import de from './locales/de';
+import es from './locales/es';
+import it from './locales/it';
+import ja from './locales/ja';
+import no from './locales/no';
+import pt from './locales/pt';
+import sv from './locales/sv';
+import zh from './locales/zh';
+
+/** Same twelve languages as the EvoDev Solutions website. Latin American Spanish shares the Spanish dictionary. */
+export const LANGS = ['en', 'fr', 'es', 'es-419', 'pt', 'it', 'de', 'sv', 'no', 'ar', 'ja', 'zh'] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** Each language named in itself, for the language menu. */
+export const LANG_NAMES: Readonly<Record<Lang, string>> = {
+  en: 'English',
+  fr: 'Français',
+  es: 'Español',
+  'es-419': 'Español (Latinoamérica)',
+  pt: 'Português',
+  it: 'Italiano',
+  de: 'Deutsch',
+  sv: 'Svenska',
+  no: 'Norsk',
+  ar: 'العربية',
+  ja: '日本語',
+  zh: '中文',
+};
+
+const LOCALES: Readonly<Record<Lang, string>> = {
+  en: 'en-US',
+  fr: 'fr-FR',
+  es: 'es-ES',
+  'es-419': 'es-419',
+  pt: 'pt-BR',
+  it: 'it-IT',
+  de: 'de-DE',
+  sv: 'sv-SE',
+  no: 'nb-NO',
+  ar: 'ar',
+  ja: 'ja-JP',
+  zh: 'zh-CN',
+};
+
+export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
 
 const en = {
   'meta.title': 'SystemLab — distributed systems simulator',
@@ -7,8 +52,8 @@ const en = {
     'Draw an architecture and stress it: load balancers, caches, replicas, queues, rate limits and failures, simulated live in your browser.',
   skip: 'Skip to the canvas',
   theme: 'Toggle light or dark theme',
-  'lang.label': 'Passer en français',
-  'lang.title': 'Français',
+  'lang.label': 'Language',
+  'lang.title': 'Choose a language',
   'nav.source': 'Source ↗',
   'nav.scenarios': 'Scenarios',
   'nav.compare': 'Compare',
@@ -183,8 +228,8 @@ const fr: Record<Key, string> = {
     'Dessine une architecture et mets-la à l’épreuve : répartiteurs, caches, réplicas, files, limites de débit et pannes, simulés en direct dans ton navigateur.',
   skip: 'Aller au canevas',
   theme: 'Basculer thème clair ou sombre',
-  'lang.label': 'Switch to English',
-  'lang.title': 'English',
+  'lang.label': 'Langue',
+  'lang.title': 'Choisir une langue',
   'nav.source': 'Code ↗',
   'nav.scenarios': 'Scénarios',
   'nav.compare': 'Comparer',
@@ -355,7 +400,20 @@ const fr: Record<Key, string> = {
   noscript: 'SystemLab a besoin de JavaScript pour faire tourner sa simulation.',
 };
 
-export const DICTS: Readonly<Record<Lang, Record<Key, string>>> = { en, fr };
+export const DICTS: Readonly<Record<Lang, Record<Key, string>>> = {
+  en,
+  fr,
+  es,
+  'es-419': es,
+  pt,
+  it,
+  de,
+  sv,
+  no,
+  ar,
+  ja,
+  zh,
+};
 export type I18nKey = Key;
 
 let current: Lang = 'en';
@@ -365,16 +423,16 @@ export function getLang(): Lang {
 }
 
 export function locale(): string {
-  return current === 'fr' ? 'fr-FR' : 'en-US';
+  return LOCALES[current];
 }
 
 /** Reads ?lang=, then the saved choice; English otherwise. */
 export function detectLang(search = typeof location === 'undefined' ? '' : location.search): Lang {
   const q = new URLSearchParams(search).get('lang');
-  if (q === 'en' || q === 'fr') return q;
+  if (isLang(q)) return q;
   try {
     const saved = typeof localStorage === 'undefined' ? null : localStorage.getItem('evo:lang');
-    if (saved === 'en' || saved === 'fr') return saved;
+    if (isLang(saved)) return saved;
   } catch {
     /* storage disabled */
   }
@@ -390,7 +448,10 @@ export function setLang(lang: Lang, persist = true): void {
       /* preference not persisted */
     }
   }
-  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
 }
 
 export function t(key: Key, vars: Record<string, string | number> = {}): string {

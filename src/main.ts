@@ -15,7 +15,7 @@ import {
   type TrafficPattern,
 } from './sim/model';
 import { cloneArch, goalMet, SCENARIOS, scenario, type Scenario } from './sim/scenarios';
-import { applyStatic, detectLang, fmtNum, getLang, setLang, t, type I18nKey } from './i18n';
+import { LANG_NAMES, LANGS, applyStatic, detectLang, fmtNum, getLang, isLang, setLang, t, type I18nKey } from './i18n';
 import { Canvas, NODE_H, NODE_W, type Selection } from './ui/canvas';
 import { icon } from './ui/icons';
 import { lineChart, sparkline } from './ui/chart';
@@ -527,7 +527,7 @@ $('#scenario-list').addEventListener('click', (e) => {
   if (!sc) return;
   $<HTMLDialogElement>('#dlg-scenarios').close();
   loadArch(cloneArch(sc.arch), sc);
-  history.replaceState(null, '', `${location.pathname}?s=${sc.id}${getLang() === 'fr' ? '&lang=fr' : ''}`);
+  history.replaceState(null, '', `${location.pathname}?s=${sc.id}${getLang() === 'en' ? '' : `&lang=${getLang()}`}`);
   setRunning(true);
 });
 document
@@ -604,7 +604,7 @@ const closeMenu = (): void => $<HTMLDetailsElement>('#file-menu').removeAttribut
 $('#m-new').addEventListener('click', () => {
   closeMenu();
   loadArch({ version: 1, name: 'Untitled', nodes: [], edges: [], traffic: { ...DEFAULT_TRAFFIC } }, null);
-  history.replaceState(null, '', location.pathname + (getLang() === 'fr' ? '?lang=fr' : ''));
+  history.replaceState(null, '', location.pathname + (getLang() === 'en' ? '' : `?lang=${getLang()}`));
 });
 $('#m-export').addEventListener('click', () => {
   closeMenu();
@@ -634,7 +634,7 @@ $<HTMLInputElement>('#file-input').addEventListener('change', async (e) => {
 });
 $('#m-share').addEventListener('click', async () => {
   closeMenu();
-  const url = `${location.origin}${location.pathname}${getLang() === 'fr' ? '?lang=fr' : ''}#a=${encodeArchitecture(named())}`;
+  const url = `${location.origin}${location.pathname}${getLang() === 'en' ? '' : `?lang=${getLang()}`}#a=${encodeArchitecture(named())}`;
   history.replaceState(null, '', url);
   try {
     await navigator.clipboard.writeText(url);
@@ -654,11 +654,23 @@ function applyTheme(theme: string): void {
 }
 $('#btn-theme').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
+const langSelect = $<HTMLSelectElement>('#lang-select');
+langSelect.replaceChildren(
+  ...LANGS.map((l) => {
+    const o = document.createElement('option');
+    o.value = l;
+    o.lang = l;
+    o.textContent = LANG_NAMES[l];
+    return o;
+  }),
+);
 function updateLangButton(): void {
-  $('#btn-lang').textContent = getLang() === 'fr' ? 'EN' : 'FR';
+  langSelect.value = getLang();
+  $('#lang-code').textContent = getLang().split('-')[0]!.toUpperCase();
 }
-$('#btn-lang').addEventListener('click', () => {
-  setLang(getLang() === 'fr' ? 'en' : 'fr');
+langSelect.addEventListener('change', () => {
+  if (!isLang(langSelect.value)) return;
+  setLang(langSelect.value);
   applyStatic();
   updateLangButton();
   renderPalette();
@@ -671,8 +683,8 @@ $('#btn-lang').addEventListener('click', () => {
   renderGoal();
   renderLog();
   const u = new URL(location.href);
-  if (getLang() === 'fr') u.searchParams.set('lang', 'fr');
-  else u.searchParams.delete('lang');
+  if (getLang() === 'en') u.searchParams.delete('lang');
+  else u.searchParams.set('lang', getLang());
   history.replaceState(null, '', u.toString());
 });
 

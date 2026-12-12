@@ -30,7 +30,7 @@ A system design playground with a real discrete-event simulation running in your
 | 🎓 **Learn with scenarios** | Six guided problems (one server, losing a server, slow database, failover, traffic spike, write bursts), each with a measurable goal and a reference solution.            |
 | ⚖️ **Compare**              | Run two architectures for 60 simulated seconds under identical traffic, side by side.                                                                                     |
 | 🔗 **Share**                | Export/import JSON, or copy a link that contains the whole diagram.                                                                                                       |
-| 🌍 **English & French**     | English by default, one click to switch to French (`?lang=fr`).                                                                                                           |
+| 🌍 **12 languages**         | English by default; French, Spanish, Portuguese, Italian, German, Swedish, Norwegian, Arabic (right to left), Japanese and Chinese from the menu or `?lang=`.             |
 | ♿ **Accessible**           | Keyboard shortcuts, focusable components, ARIA labels, reduced-motion support, dark and light themes.                                                                     |
 
 <img src="docs/screenshot-compare.jpg" alt="Comparison of one server against the scaled-out solution: latency and throughput charts" width="100%">

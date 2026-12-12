@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: SemVer.
 
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- Ten more interface languages (es, es-419, pt, it, de, sv, no, ar, ja, zh), chosen from a language menu or `?lang=`; Arabic is laid out right to left, the diagram stays left to right.
+
+### Fixed
+
+- Right-to-left pages no longer scroll sideways (skip link and canvas grid were overflowing).
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

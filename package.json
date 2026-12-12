@@ -1,6 +1,6 @@
 {
   "name": "systemlab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Design distributed architectures in the browser and watch a discrete-event simulation stress them: load balancers, caches, replicas, queues, failures.",
   "license": "MIT",
   "author": "Evo Dev Solutions",

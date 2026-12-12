@@ -69,15 +69,12 @@
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
         </button>
-        <button
-          id="btn-lang"
-          class="btn icon lang"
-          aria-label="Passer en français"
-          title="Français"
-          data-i18n-attr="aria-label:lang.label;title:lang.title"
-        >
-          FR
-        </button>
+        <label class="btn icon lang lang-pick" data-i18n-attr="title:lang.title">
+          <span id="lang-code" aria-hidden="true">EN</span>
+          <select id="lang-select" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <option value="en">English</option>
+          </select>
+        </label>
         <a
           class="btn ghost hide-sm"
           href="https://github.com/evo-dev-solutions/systemlab"
